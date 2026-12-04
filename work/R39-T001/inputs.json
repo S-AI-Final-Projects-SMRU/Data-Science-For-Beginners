@@ -1,0 +1,45 @@
+{
+  "default_scenarios": [
+    {
+      "scenario_id": "sentiment-streaming",
+      "lesson_section": "Real-time social media sentiment analysis",
+      "asset": "Event Hub ingestion stream and Stream Analytics sentiment output sink",
+      "threat": "Unauthorized access via leaked Twitter API or Event Hub SAS token",
+      "control": "Store API keys in a managed vault, enforce least-privilege SAS policies, and require TLS in transit",
+      "residual_risk": "Low: compromised downstream dashboard if token rotation is delayed"
+    },
+    {
+      "scenario_id": "medical-papers-nlp",
+      "lesson_section": "Scientific papers analysis",
+      "asset": "Text Analytics for Health pipeline and Cosmos DB paper-insights store",
+      "threat": "Data leakage or unencrypted exposure of sensitive medical research extracts",
+      "control": "Encrypt data at rest and in transit with TLS, restrict Cosmos DB with RBAC and private network rules, and anonymize patient identifiers",
+      "residual_risk": "Low-to-medium: authorized analyst could export aggregated insights outside the workspace"
+    },
+    {
+      "scenario_id": "cloud-ml-storage",
+      "lesson_section": "Why Choose the Cloud for Data Science? (Security & Data Integration)",
+      "asset": "Azure Data Lake Storage raw dataset and Data Factory integration pipeline",
+      "threat": "Data tampering or unvalidated schema injection during cloud data integration",
+      "control": "Enforce schema validation in Data Factory, enable immutable storage audit logs, and restrict write access via RBAC",
+      "residual_risk": "Medium: upstream source corruption before ingestion still requires human data-quality review"
+    }
+  ],
+  "negative_and_boundary_cases": [
+    {
+      "scenario_id": "missing-asset",
+      "lesson_section": "Real-time social media sentiment analysis",
+      "threat": "Unauthorized access via leaked API token",
+      "control": "Store API keys in a managed vault with RBAC",
+      "residual_risk": "Low: token rotation delay"
+    },
+    {
+      "scenario_id": "unrelated-control",
+      "lesson_section": "Real-time social media sentiment analysis",
+      "asset": "Event Hub ingestion stream",
+      "threat": "Unauthorized access via leaked Twitter API token",
+      "control": "Change dashboard chart colors to improve readability",
+      "residual_risk": "High: control does not mitigate leaked credentials"
+    }
+  ]
+}

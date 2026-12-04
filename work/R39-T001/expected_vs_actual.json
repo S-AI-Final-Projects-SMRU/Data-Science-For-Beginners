@@ -1,0 +1,63 @@
+{
+  "task_id": "R39-T001",
+  "tool_versions": {
+    "python3": "Python 3.15.2",
+    "git": "git version 2.54.0 (Apple Git-157)"
+  },
+  "checks": [
+    {
+      "name": "default_fixture_cli",
+      "command": "python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001/example.py",
+      "expected": {
+        "exit_code": 0,
+        "total": 3,
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "NEEDS_REVIEW": 0
+        },
+        "all_passed": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "total": 3,
+        "counts": {
+          "PASS": 3,
+          "FAIL": 0,
+          "NEEDS_REVIEW": 0
+        },
+        "all_passed": true
+      },
+      "match": true
+    },
+    {
+      "name": "unittest_discover",
+      "command": "python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001 -p \"test_*.py\" -v",
+      "expected": {
+        "exit_code": 0,
+        "tests_run_nonzero": true,
+        "all_tests_ok": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "tests_run": 6,
+        "duration_seconds": 0.057,
+        "status": "OK"
+      },
+      "match": true
+    },
+    {
+      "name": "strict_failure_exit_code",
+      "command": "Verified via test_cli_runs_in_fresh_process_and_strict_exits_nonzero_on_failure",
+      "expected": {
+        "exit_code_nonzero": true,
+        "fail_count": 1
+      },
+      "actual": {
+        "exit_code_nonzero": true,
+        "fail_count": 1
+      },
+      "match": true
+    }
+  ]
+}

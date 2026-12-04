@@ -1,0 +1,25 @@
+$ python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001 -p "test_*.py" -v
+test_blank_asset_fails (test_example.SecurityScenarioRubricTests.test_blank_asset_fails) ... ok
+test_cli_runs_in_fresh_process_and_strict_exits_nonzero_on_failure (test_example.SecurityScenarioRubricTests.test_cli_runs_in_fresh_process_and_strict_exits_nonzero_on_failure) ... ok
+test_default_three_scenarios_pass (test_example.SecurityScenarioRubricTests.test_default_three_scenarios_pass) ... ok
+test_missing_asset_fails (test_example.SecurityScenarioRubricTests.test_missing_asset_fails) ... ok
+test_unrecognized_threat_is_flagged_for_review (test_example.SecurityScenarioRubricTests.test_unrecognized_threat_is_flagged_for_review) ... ok
+test_unrelated_control_is_flagged_for_review (test_example.SecurityScenarioRubricTests.test_unrelated_control_is_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.057s
+
+OK
+Exit code: 0
+
+$ python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001/example.py
+{
+  "total": 3,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "NEEDS_REVIEW": 0
+  },
+  "all_passed": true
+}
+Exit code: 0

@@ -1,0 +1,197 @@
+$ python3 2-Working-With-Data/07-python/applied-labs/r39-t003/example.py --check
+{
+  "task": "R39-T003",
+  "simulation_notice": "Local Python standard-library fixture only; no pandas, sklearn, GPU, or cloud service.",
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "normal_leakage_check",
+      "train": [
+        2,
+        null,
+        4
+      ],
+      "validation": [
+        100,
+        null
+      ],
+      "expected": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "direct": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "independent": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "boundary_single_observed_train",
+      "train": [
+        5
+      ],
+      "validation": [
+        null
+      ],
+      "expected": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "direct": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "independent": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "boundary_all_missing_validation",
+      "train": [
+        42,
+        null
+      ],
+      "validation": [
+        null,
+        null
+      ],
+      "expected": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "direct": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "independent": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "fractional_mean_case",
+      "train": [
+        1,
+        2,
+        null
+      ],
+      "validation": [
+        null,
+        10
+      ],
+      "expected": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "direct": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "independent": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "failure_all_missing_train",
+      "train": [
+        null,
+        null
+      ],
+      "validation": [
+        100,
+        null
+      ],
+      "expected": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "direct": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "independent": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "matched": true
+    },
+    {
+      "name": "failure_empty_train",
+      "train": [],
+      "validation": [
+        null
+      ],
+      "expected": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "direct": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "independent": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "matched": true
+    }
+  ]
+}
+exit_code=0
+
+$ python3 -m unittest discover -v -s 2-Working-With-Data/07-python/applied-labs/r39-t003 -p "test_*.py"
+test_all_missing_and_empty_training_rejected (test_example.TestTrainingOnlyImputationComparison.test_all_missing_and_empty_training_rejected) ... ok
+test_boundary_single_observed_and_all_missing_validation (test_example.TestTrainingOnlyImputationComparison.test_boundary_single_observed_and_all_missing_validation) ... ok
+test_deliberate_wrong_expected_result_fails_comparison (test_example.TestTrainingOnlyImputationComparison.test_deliberate_wrong_expected_result_fails_comparison) ... ok
+test_direct_matches_independent_and_expected_table (test_example.TestTrainingOnlyImputationComparison.test_direct_matches_independent_and_expected_table) ... ok
+test_normal_leakage_prevention (test_example.TestTrainingOnlyImputationComparison.test_normal_leakage_prevention) ... ok
+test_transform_before_fit_raises (test_example.TestTrainingOnlyImputationComparison.test_transform_before_fit_raises) ... ok
+test_transform_does_not_refit_on_repeated_calls (test_example.TestTrainingOnlyImputationComparison.test_transform_does_not_refit_on_repeated_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+exit_code=0

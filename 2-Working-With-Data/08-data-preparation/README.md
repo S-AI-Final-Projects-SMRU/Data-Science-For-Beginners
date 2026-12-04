@@ -259,6 +259,19 @@ Notice that when a previous value is not available for forward-filling, the null
 
 > **Takeaway:** There are multiple ways to deal with missing values in your datasets. The specific strategy you use (removing them, replacing them, or even how you replace them) should be dictated by the particulars of that data. You will develop a better sense of how to deal with missing values the more you handle and interact with datasets.
 
+### Applied Example: Training-Only Imputation Without Leakage (Local Simulation)
+
+For a runnable local-only extension on **fit/transform separation** and boundary cases, see [R39-T002: Training-Only Imputation](applied-labs/r39-t002/README.md) ([example.py](applied-labs/r39-t002/example.py)).
+
+- **Scope & Limitations (Simulated / Local Fixture):** Uses a Python 3 standard-library-only scalar list imputer (`TrainingOnlyMeanImputer`) rather than `pandas`/`scikit-learn` DataFrames, and makes no claims about real hardware, cloud services, or trained-model performance.
+- **Exact Invocation:**
+  - `python3 2-Working-With-Data/08-data-preparation/applied-labs/r39-t002/example.py --check`
+  - `python3 -m unittest discover -s 2-Working-With-Data/08-data-preparation/applied-labs/r39-t002 -p "test_*.py"`
+- **Fixture & Expected Output:**
+  - Normal leakage check: training `[2, None, 4]` fits mean `3`; validation `[100, None]` becomes `[100, 3]` (not `[100, 100]`).
+  - Smallest valid & boundary: `[5]` -> mean `5`; `[42, None]` -> mean `42`, validation `[None, None]` -> `[42, 42]`.
+  - Invalid boundary (`observed_count == 0`): all-missing (`[None, None]`) and empty (`[]`) training inputs are rejected with `ValueError`.
+
 ## Removing duplicate data
 
 > **Learning goal:** By the end of this subsection, you should be comfortable identifying and removing duplicate values from DataFrames.

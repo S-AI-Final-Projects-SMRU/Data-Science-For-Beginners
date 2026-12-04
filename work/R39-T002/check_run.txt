@@ -1,0 +1,56 @@
+$ python3 -m unittest discover -s 2-Working-With-Data/08-data-preparation/applied-labs/r39-t002 -p "test_*.py" -v
+test_all_missing_training_input_is_rejected (test_example.TrainingOnlyImputationTests.test_all_missing_training_input_is_rejected) ... ok
+test_boundary_one_observed_one_missing_and_all_missing_validation (test_example.TrainingOnlyImputationTests.test_boundary_one_observed_one_missing_and_all_missing_validation) ... ok
+test_fresh_process_cli_reports_expected_output_and_nonzero_on_failure (test_example.TrainingOnlyImputationTests.test_fresh_process_cli_reports_expected_output_and_nonzero_on_failure) ... ok
+test_non_numeric_observation_is_rejected (test_example.TrainingOnlyImputationTests.test_non_numeric_observation_is_rejected) ... ok
+test_report_all_passed (test_example.TrainingOnlyImputationTests.test_report_all_passed) ... ok
+test_smallest_valid_training_input_single_observed_value (test_example.TrainingOnlyImputationTests.test_smallest_valid_training_input_single_observed_value) ... ok
+test_training_only_fit_prevents_validation_leakage (test_example.TrainingOnlyImputationTests.test_training_only_fit_prevents_validation_leakage) ... ok
+test_transform_before_fit_is_rejected (test_example.TrainingOnlyImputationTests.test_transform_before_fit_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.057s
+
+OK
+Exit code: 0
+
+$ python3 2-Working-With-Data/08-data-preparation/applied-labs/r39-t002/example.py --check
+{
+  "mode": "local-simulation",
+  "boundary_rule": "training requires observed_count >= 1; validation may be all-missing using stored training mean",
+  "scenarios": {
+    "normal_leakage_check": {
+      "train": [2, null, 4],
+      "validation": [100, null],
+      "fitted_mean": 3,
+      "imputed_validation": [100, 3],
+      "leaky_wrong_validation": [100, 100]
+    },
+    "smallest_valid_train": {
+      "train": [5],
+      "validation": [null],
+      "fitted_mean": 5,
+      "imputed_validation": [5]
+    },
+    "boundary_one_observed_one_missing": {
+      "train": [42, null],
+      "validation": [null, null],
+      "fitted_mean": 42,
+      "imputed_validation": [42, 42]
+    },
+    "invalid_all_missing_train": {
+      "train": [null, null],
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Training input must contain at least 1 non-missing numeric value; all-missing or empty training input is rejected."
+    },
+    "invalid_empty_train": {
+      "train": [],
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Training input must contain at least 1 non-missing numeric value; all-missing or empty training input is rejected."
+    }
+  },
+  "all_passed": true
+}
+Exit code: 0

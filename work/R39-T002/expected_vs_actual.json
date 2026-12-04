@@ -1,0 +1,58 @@
+{
+  "normal_leakage_check": {
+    "expected": {
+      "fitted_mean": 3,
+      "imputed_validation": [100, 3],
+      "not_leaky_validation": [100, 100]
+    },
+    "actual": {
+      "fitted_mean": 3,
+      "imputed_validation": [100, 3]
+    },
+    "matched": true
+  },
+  "smallest_valid_train": {
+    "expected": {
+      "fitted_mean": 5,
+      "imputed_validation": [5]
+    },
+    "actual": {
+      "fitted_mean": 5,
+      "imputed_validation": [5]
+    },
+    "matched": true
+  },
+  "boundary_one_observed_one_missing": {
+    "expected": {
+      "fitted_mean": 42,
+      "imputed_validation": [42, 42]
+    },
+    "actual": {
+      "fitted_mean": 42,
+      "imputed_validation": [42, 42]
+    },
+    "matched": true
+  },
+  "invalid_all_missing_train": {
+    "expected": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "actual": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "matched": true
+  },
+  "invalid_empty_train": {
+    "expected": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "actual": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "matched": true
+  }
+}

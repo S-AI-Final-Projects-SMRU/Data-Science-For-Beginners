@@ -252,6 +252,18 @@ Here are some examples of exploring data from Image data sources:
 * In the blog post [How to Learn Data Science without Coding](https://soshnikov.com/azure/how-to-learn-data-science-without-coding/) we explore Instagram photos, trying to understand what makes people give more likes to a photo. We first extract as much information from pictures as possible using [computer vision](https://azure.microsoft.com/services/cognitive-services/computer-vision/?WT.mc_id=academic-77958-bethanycheum), and then use [Azure Machine Learning AutoML](https://docs.microsoft.com/azure/machine-learning/concept-automated-ml/?WT.mc_id=academic-77958-bethanycheum) to build interpretable model.
 * In [Facial Studies Workshop](https://github.com/CloudAdvocacy/FaceStudies) we use [Face API](https://azure.microsoft.com/services/cognitive-services/face/?WT.mc_id=academic-77958-bethanycheum) to extract emotions on people on photographs from events, in order to try to understand what makes people happy. 
 
+## Applied Lab: Training-Only Imputation (Compare Two Approaches)
+
+See [R39-T003: Training-Only Imputation — Compare Two Approaches](applied-labs/r39-t003/README.md) ([`example.py`](applied-labs/r39-t003/example.py)) for a local Python 3 standard-library lab demonstrating **fit/transform separation** for missing-value mean imputation.
+
+* **Simulation / Scope Notice:** This is a simulated local in-memory Python list fixture (no `pandas`, `scikit-learn`, model downloads, GPU, or cloud services). It compares a stateful `TrainingOnlyMeanImputer` against a simpler independent `statistics.mean` calculation and an explicit expected-result table on identical inputs.
+* **Exact Invocation:**
+  ```bash
+  python3 2-Working-With-Data/07-python/applied-labs/r39-t003/example.py --check
+  python3 -m unittest discover -s 2-Working-With-Data/07-python/applied-labs/r39-t003 -p "test_*.py"
+  ```
+* **Fixture & Expected Output:** Training `[2, None, 4]` yields fitted mean `3`; validation `[100, None]` becomes `[100, 3]` (not `[100, 100]`); all-missing training input (`[None, None]`, `[]`) raises `ValueError`. Both approaches agree with the expected-result table (`all_passed: true`).
+
 ## Conclusion
 
 Whether you already have structured or unstructured data, using Python you can perform all steps related to data processing and understanding. It is probably the most flexible way of data processing, and that is the reason the majority of data scientists use Python as their primary tool. Learning Python in depth is probably a good idea if you are serious about your data science journey!

@@ -1,0 +1,58 @@
+{
+  "normal_leakage_check": {
+    "train": [
+      2,
+      null,
+      4
+    ],
+    "validation": [
+      100,
+      null
+    ]
+  },
+  "boundary_single_observed_train": {
+    "train": [
+      5
+    ],
+    "validation": [
+      null
+    ]
+  },
+  "boundary_all_missing_validation": {
+    "train": [
+      42,
+      null
+    ],
+    "validation": [
+      null,
+      null
+    ]
+  },
+  "fractional_mean_case": {
+    "train": [
+      1,
+      2,
+      null
+    ],
+    "validation": [
+      null,
+      10
+    ]
+  },
+  "failure_all_missing_train": {
+    "train": [
+      null,
+      null
+    ],
+    "validation": [
+      100,
+      null
+    ]
+  },
+  "failure_empty_train": {
+    "train": [],
+    "validation": [
+      null
+    ]
+  }
+}

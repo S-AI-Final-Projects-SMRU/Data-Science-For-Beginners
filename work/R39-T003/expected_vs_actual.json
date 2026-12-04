@@ -1,0 +1,180 @@
+{
+  "task": "R39-T003",
+  "simulation_notice": "Local Python standard-library fixture only; no pandas, sklearn, GPU, or cloud service.",
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "normal_leakage_check",
+      "train": [
+        2,
+        null,
+        4
+      ],
+      "validation": [
+        100,
+        null
+      ],
+      "expected": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "direct": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "independent": {
+        "fitted_mean": 3,
+        "imputed_validation": [
+          100,
+          3
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "boundary_single_observed_train",
+      "train": [
+        5
+      ],
+      "validation": [
+        null
+      ],
+      "expected": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "direct": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "independent": {
+        "fitted_mean": 5,
+        "imputed_validation": [
+          5
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "boundary_all_missing_validation",
+      "train": [
+        42,
+        null
+      ],
+      "validation": [
+        null,
+        null
+      ],
+      "expected": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "direct": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "independent": {
+        "fitted_mean": 42,
+        "imputed_validation": [
+          42,
+          42
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "fractional_mean_case",
+      "train": [
+        1,
+        2,
+        null
+      ],
+      "validation": [
+        null,
+        10
+      ],
+      "expected": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "direct": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "independent": {
+        "fitted_mean": 1.5,
+        "imputed_validation": [
+          1.5,
+          10
+        ]
+      },
+      "matched": true
+    },
+    {
+      "name": "failure_all_missing_train",
+      "train": [
+        null,
+        null
+      ],
+      "validation": [
+        100,
+        null
+      ],
+      "expected": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "direct": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "independent": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "matched": true
+    },
+    {
+      "name": "failure_empty_train",
+      "train": [],
+      "validation": [
+        null
+      ],
+      "expected": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "direct": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "independent": {
+        "rejected": true,
+        "error_type": "ValueError"
+      },
+      "matched": true
+    }
+  ]
+}

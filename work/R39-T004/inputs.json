@@ -1,0 +1,29 @@
+[
+  {
+    "scenario_id": "S1-workspace-rbac-pass",
+    "lesson_section": "2.1 / 2.5.1 Setup Workspace, experiment, compute cluster and dataset",
+    "asset": "Azure ML workspace config.json and compute cluster (heart-f-cluster)",
+    "threat": "Unauthorized workspace access or credential exposure via leaked config or service principal",
+    "control": "Enforce Azure RBAC least-privilege roles and store workspace credentials in Azure Key Vault instead of plaintext config files",
+    "residual_risk": "Low \u2014 misconfigured role assignments remain possible and require periodic access review",
+    "simulation_note": "Fictional local fixture; no live Azure ML service."
+  },
+  {
+    "scenario_id": "S2-missing-asset-fail",
+    "lesson_section": "2.5.2 AutoML Configuration and training",
+    "asset": "",
+    "threat": "Poisoned or tampered heart-failure training dataset altering AutoML classification labels",
+    "control": "Enable dataset versioning and checksum validation before submitting the AutoML run",
+    "residual_risk": "Medium \u2014 upstream clinical data collection errors are outside Azure ML versioning scope",
+    "simulation_note": "Fictional local fixture; no live Azure ML service."
+  },
+  {
+    "scenario_id": "S3-unrelated-control-review",
+    "lesson_section": "3.2 / 3.3 Model Deployment and Endpoint Consumption",
+    "asset": "Deployed AciWebservice REST endpoint (automl-hf-sdk) scoring patient records",
+    "threat": "Unauthenticated REST endpoint invocation and eavesdropping on patient prediction payloads in transit",
+    "control": "Configure AutoML early stopping and set experiment_timeout_minutes to 20 during model training",
+    "residual_risk": "High \u2014 training timeout settings do not protect the deployed HTTP inference endpoint",
+    "simulation_note": "Fictional local fixture; no live Azure ML service."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "scenario_id": "S1-structured-customer-db-pass",
+    "lesson_section": "Structured Data & Sources of Data (Databases)",
+    "asset": "Structured customer relational database table containing validated phone numbers and bank statement records",
+    "threat": "Unauthorized SQL query or schema-bypass injection exposing customer phone numbers and financial rows",
+    "control": "Enforce parameterized database queries, column-level validation rules, and least-privilege database role access",
+    "residual-risk": "Authorized analysts with legitimate query access could still export aggregated records without DLP monitoring"
+  },
+  {
+    "scenario_id": "S2-missing-asset-fail",
+    "lesson_section": "Unstructured Data (Sensor Logs)",
+    "asset": "",
+    "threat": "Corrupted or tampered unstructured sensor log entries injecting false 'e' error tokens",
+    "control": "Validate incoming sensor log streams with cryptographic checksums and quarantine malformed entries",
+    "residual-risk": "Upstream sensor hardware faults before log signing can still emit inaccurate readings"
+  },
+  {
+    "scenario_id": "S3-unrelated-control-review",
+    "lesson_section": "Semi-structured Data & Sources of Data (APIs / JSON)",
+    "asset": "Semi-structured JSON smartwatch heart-rate feed ingested from an external health API",
+    "threat": "Unauthenticated API scraping and man-in-the-middle interception of JSON heart-rate payloads",
+    "control": "Convert JSON files to qualitative categorical labels for monthly spreadsheet reporting",
+    "residual-risk": "External API transport and authentication remain unprotected during ingestion"
+  }
+]

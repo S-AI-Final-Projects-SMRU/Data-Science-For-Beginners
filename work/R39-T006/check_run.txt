@@ -1,0 +1,68 @@
+=== 1. Example invocation ===
+{
+  "task": "R39-T006",
+  "lesson": "1-Introduction/03-defining-data",
+  "simulation": true,
+  "total": 3,
+  "pass_count": 1,
+  "fail_count": 1,
+  "review_count": 1,
+  "human_review_note": "Automated rubric verifies structural completeness and keyword-domain alignment only; human review judges explanation quality.",
+  "results": [
+    {
+      "id": "scenario-1-structured-db",
+      "status": "PASS",
+      "missing_fields": [],
+      "alignment_matched_domains": [
+        "access_and_schema"
+      ],
+      "reason": "Complete structural rubric with aligned control; human review still judges explanation quality.",
+      "requires_human_review": true
+    },
+    {
+      "id": "scenario-2-unstructured-sensor",
+      "status": "FAIL",
+      "missing_fields": [
+        "asset"
+      ],
+      "alignment_matched_domains": [],
+      "reason": "Missing required rubric field(s): asset.",
+      "requires_human_review": true
+    },
+    {
+      "id": "scenario-3-semi-structured-json",
+      "status": "REVIEW",
+      "missing_fields": [],
+      "alignment_matched_domains": [],
+      "reason": "Control appears unrelated to the named threat; flagged for human review.",
+      "requires_human_review": true
+    }
+  ],
+  "extracted_responsibility": "assess_threat_control_alignment",
+  "before_after_equivalent": true
+}
+exit_code=0
+
+=== 2. Unit test discovery ===
+test_before_after_equivalence_on_fixture (test_example.SecurityScenarioRubricTests.test_before_after_equivalence_on_fixture) ... ok
+test_cli_main_outputs_expected_summary (test_example.SecurityScenarioRubricTests.test_cli_main_outputs_expected_summary) ... ok
+test_complete_scenario_passes (test_example.SecurityScenarioRubricTests.test_complete_scenario_passes) ... ok
+test_deliberate_wrong_result_breaks_equivalence (test_example.SecurityScenarioRubricTests.test_deliberate_wrong_result_breaks_equivalence) ... ok
+test_extracted_responsibility_alignment_checker (test_example.SecurityScenarioRubricTests.test_extracted_responsibility_alignment_checker) ... ok
+test_missing_asset_fails (test_example.SecurityScenarioRubricTests.test_missing_asset_fails) ... ok
+test_unrelated_control_flagged_for_review (test_example.SecurityScenarioRubricTests.test_unrelated_control_flagged_for_review) ... ok
+test_whitespace_and_missing_residual_risk_boundary (test_example.SecurityScenarioRubricTests.test_whitespace_and_missing_residual_risk_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+exit_code=0
+
+=== 3. Fresh-process failure check (deliberate wrong result) ===
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    assert status == "FAIL", f"Expected FAIL for deliberate wrong assertion, got {status}"
+           ^^^^^^^^^^^^^^^^
+AssertionError: Expected FAIL for deliberate wrong assertion, got PASS
+exit_code=1

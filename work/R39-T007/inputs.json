@@ -1,0 +1,28 @@
+{
+  "rows": [
+    "A",
+    "A",
+    "B",
+    "C",
+    "C",
+    "C"
+  ],
+  "filter_categories": [
+    "A",
+    "B"
+  ],
+  "boundary_cases": {
+    "empty_rows": [],
+    "unmatched_filter": [
+      "Z"
+    ]
+  },
+  "failure_cases": {
+    "stale_unfiltered_total_on_filtered_ab": 6,
+    "misaligned_labels": [
+      "C",
+      "B",
+      "A"
+    ]
+  }
+}

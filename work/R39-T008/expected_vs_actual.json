@@ -1,0 +1,29 @@
+{
+  "expected": {
+    "task": "R39-T008",
+    "scenario_statuses": {
+      "scenario-1-realtime-sentiment-pass": "PASS",
+      "scenario-2-scientific-papers-missing-asset-fail": "FAIL",
+      "scenario-3-cloud-integration-unrelated-control-flag": "FLAG_FOR_REVIEW"
+    },
+    "failure_and_recovery": {
+      "invalid_status": "FAIL",
+      "recovered_status": "PASS",
+      "recovered": true
+    }
+  },
+  "actual": {
+    "task": "R39-T008",
+    "scenario_statuses": {
+      "scenario-1-realtime-sentiment-pass": "PASS",
+      "scenario-2-scientific-papers-missing-asset-fail": "FAIL",
+      "scenario-3-cloud-integration-unrelated-control-flag": "FLAG_FOR_REVIEW"
+    },
+    "failure_and_recovery": {
+      "invalid_status": "FAIL",
+      "recovered_status": "PASS",
+      "recovered": true
+    }
+  },
+  "match": true
+}

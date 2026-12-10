@@ -1,0 +1,43 @@
+{
+  "expected": {
+    "task": "R39-T007",
+    "unfiltered": {
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "total": 6,
+      "consistent": true
+    },
+    "filtered_ab": {
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "total": 3,
+      "consistent": true
+    }
+  },
+  "actual": {
+    "task": "R39-T007",
+    "unfiltered": {
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "total": 6,
+      "consistent": true
+    },
+    "filtered_ab": {
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "total": 3,
+      "consistent": true
+    }
+  },
+  "match": true
+}

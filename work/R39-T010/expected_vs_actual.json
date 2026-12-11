@@ -1,0 +1,111 @@
+{
+  "expected": {
+    "simulation": true,
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "verdicts": {
+      "S1-banking-fraud-pass": "PASS",
+      "S2-research-bias-missing-asset-fail": "FAIL",
+      "S3-planetary-unrelated-control-review": "REVIEW"
+    },
+    "applied_questions_all_passed": true
+  },
+  "actual": {
+    "simulation": true,
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "verdicts": {
+      "S1-banking-fraud-pass": "PASS",
+      "S2-research-bias-missing-asset-fail": "FAIL",
+      "S3-planetary-unrelated-control-review": "REVIEW"
+    },
+    "applied_questions_all_passed": true,
+    "report": {
+      "simulation": true,
+      "total": 3,
+      "pass_count": 1,
+      "fail_count": 1,
+      "review_count": 1,
+      "results": [
+        {
+          "id": "S1-banking-fraud-pass",
+          "lesson_section": "Data Science + Industry",
+          "verdict": "PASS",
+          "reason": "complete_and_consistent",
+          "missing_fields": [],
+          "threat_category": "credential_exposure",
+          "human_review_note": "Structural rubric passed; human review still judges explanation quality and real-world posture."
+        },
+        {
+          "id": "S2-research-bias-missing-asset-fail",
+          "lesson_section": "Data Science + Research",
+          "verdict": "FAIL",
+          "reason": "missing_asset",
+          "missing_fields": [
+            "asset"
+          ],
+          "threat_category": "demographic_bias",
+          "human_review_note": "Structural check failed due to missing asset; human review cannot assess an unscoped scenario."
+        },
+        {
+          "id": "S3-planetary-unrelated-control-review",
+          "lesson_section": "Data Science + Sustainability",
+          "verdict": "REVIEW",
+          "reason": "control_unrelated_to_threat",
+          "missing_fields": [],
+          "threat_category": "data_poisoning",
+          "human_review_note": "All structural fields are present, but the control appears unrelated to the named threat; human review required."
+        }
+      ],
+      "applied_question_checks": [
+        {
+          "id": "Q1-predict-output",
+          "passed": true,
+          "expected": {
+            "verdict": "PASS",
+            "reason": "complete_and_consistent"
+          },
+          "actual": {
+            "verdict": "PASS",
+            "reason": "complete_and_consistent"
+          }
+        },
+        {
+          "id": "Q2-diagnose-failure",
+          "passed": true,
+          "expected": {
+            "verdict": "FAIL",
+            "reason": "missing_asset",
+            "missing_fields": [
+              "asset"
+            ]
+          },
+          "actual": {
+            "verdict": "FAIL",
+            "reason": "missing_asset",
+            "missing_fields": [
+              "asset"
+            ]
+          }
+        },
+        {
+          "id": "Q3-boundary-policy",
+          "passed": true,
+          "expected": {
+            "verdict": "REVIEW",
+            "reason": "control_unrelated_to_threat"
+          },
+          "actual": {
+            "verdict": "REVIEW",
+            "reason": "control_unrelated_to_threat"
+          }
+        }
+      ]
+    }
+  },
+  "match": true
+}

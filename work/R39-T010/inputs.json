@@ -1,0 +1,63 @@
+{
+  "scenarios": [
+    {
+      "id": "S1-banking-fraud-pass",
+      "lesson_section": "Data Science + Industry",
+      "asset": "Real-time banking fraud-scoring API and transaction feature store",
+      "threat": "credential_exposure and unauthorized API token replay against the fraud-scoring endpoint",
+      "control": "Enforce short-lived signed API tokens, secret rotation, and least-privilege RBAC on the fraud-scoring endpoint",
+      "residual_risk": "A compromised client with a valid short-lived token could still submit requests until token expiry; mitigated by rate limiting."
+    },
+    {
+      "id": "S2-research-bias-missing-asset-fail",
+      "lesson_section": "Data Science + Research",
+      "asset": "",
+      "threat": "demographic_bias and subgroup misgendering in automated facial analysis evaluation",
+      "control": "Audit subgroup error rates across balanced gender and skin-type datasets using Fairlearn metrics",
+      "residual_risk": "Unrepresented intersectional subgroups may still show accuracy disparities."
+    },
+    {
+      "id": "S3-planetary-unrelated-control-review",
+      "lesson_section": "Data Science + Sustainability",
+      "asset": "Planetary Computer STAC catalog query cache and geospatial deforestation dataset",
+      "threat": "data_poisoning and unauthorized overwrite of satellite imagery labels in the geospatial catalog",
+      "control": "Increase dashboard chart font size and export weekly CSV summaries for stakeholder newsletters",
+      "residual_risk": "Corrupted deforestation labels could propagate into downstream climate-risk visualizations."
+    }
+  ],
+  "applied_questions": [
+    {
+      "id": "Q1-predict-output",
+      "focus": "predict an output",
+      "question": "Given S1-banking-fraud-pass with all four fields populated and a control enforcing short-lived signed API tokens and RBAC against credential_exposure, what verdict and reason does evaluate_scenario return?",
+      "expected": {
+        "verdict": "PASS",
+        "reason": "complete_and_consistent"
+      },
+      "rationale": "All four structural fields (asset, threat, control, residual_risk) are non-empty, and the control includes aligned keywords (token, rbac, signed, rotation) for credential_exposure."
+    },
+    {
+      "id": "Q2-diagnose-failure",
+      "focus": "diagnose a failure",
+      "question": "Why does S2-research-bias-missing-asset-fail return FAIL even though its threat, control, and residual_risk fields are populated and aligned?",
+      "expected": {
+        "verdict": "FAIL",
+        "reason": "missing_asset",
+        "missing_fields": [
+          "asset"
+        ]
+      },
+      "rationale": "Structural completeness is checked before threat-control alignment; an empty asset field fails immediately because a control cannot be scoped without an identified asset."
+    },
+    {
+      "id": "Q3-boundary-policy",
+      "focus": "choose a boundary policy",
+      "question": "When a scenario has all four fields populated but the control is unrelated to the named threat (S3-planetary-unrelated-control-review), should the automated rubric emit PASS, FAIL, or REVIEW?",
+      "expected": {
+        "verdict": "REVIEW",
+        "reason": "control_unrelated_to_threat"
+      },
+      "rationale": "Structural completeness passes, so FAIL is reserved for missing fields, while PASS would endorse an unaligned control; REVIEW flags the mismatch for human review of the explanation."
+    }
+  ]
+}

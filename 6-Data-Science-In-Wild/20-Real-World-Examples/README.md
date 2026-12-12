@@ -143,3 +143,13 @@ Want to explore more use cases? Here are a few relevant articles:
 ## Assignment
 
 [Explore A Planetary Computer Dataset](assignment.md)
+
+## Applied Lab: Security-Scenario Rubric (R39-T010)
+
+Extend this lesson with a simulated local security-scenario rubric checker at [applied-labs/r39-t010/README.md](applied-labs/r39-t010/README.md) ([example.py](applied-labs/r39-t010/example.py), [test_example.py](applied-labs/r39-t010/test_example.py)).
+
+- **Scope and Simulation Notice**: Uses small fictional local fixtures (`SCENARIOS`, `APPLIED_QUESTIONS`) and Python 3's standard library only (`simulation: true`). No model download, cloud provider, GPU, or physical device is used. The checker verifies only structural completeness (`asset`, `threat`, `control`, `residual_risk`) and deterministic threat-control keyword alignment; human review is required to judge explanation quality and real-world posture.
+- **Invocation**:
+  - `python3 6-Data-Science-In-Wild/20-Real-World-Examples/applied-labs/r39-t010/example.py`
+  - `python3 -m unittest discover -s 6-Data-Science-In-Wild/20-Real-World-Examples/applied-labs/r39-t010 -p "test_*.py"`
+- **Expected Output**: JSON summary with `"simulation": true`, `"total": 3`, `"pass_count": 1`, `"fail_count": 1`, `"review_count": 1`, and `"passed": true` on all three applied-question checks (`Q1-predict-output`, `Q2-diagnose-failure`, `Q3-boundary-policy`). Unit tests report 7 passing tests (`exit 0`).

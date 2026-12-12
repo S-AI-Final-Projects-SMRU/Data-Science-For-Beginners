@@ -1,0 +1,20 @@
+{
+  "normal_leakage_check": {
+    "train": [2, null, 4],
+    "validation": [100, null]
+  },
+  "smallest_valid_train": {
+    "train": [5],
+    "validation": [null]
+  },
+  "boundary_one_observed_one_missing": {
+    "train": [42, null],
+    "validation": [null, null]
+  },
+  "invalid_all_missing_train": {
+    "train": [null, null]
+  },
+  "invalid_empty_train": {
+    "train": []
+  }
+}

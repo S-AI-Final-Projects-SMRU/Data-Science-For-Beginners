@@ -1,0 +1,228 @@
+=== unittest ===
+test_boundary_empty_inputs_and_no_match_filter (test_example.TestChartDataConsistency.test_boundary_empty_inputs_and_no_match_filter) ... ok
+test_cli_nonzero_exit_on_failure_flag (test_example.TestChartDataConsistency.test_cli_nonzero_exit_on_failure_flag) ... ok
+test_controlled_comparison_three_configurations (test_example.TestChartDataConsistency.test_controlled_comparison_three_configurations) ... ok
+test_failure_deliberate_wrong_total_detected (test_example.TestChartDataConsistency.test_failure_deliberate_wrong_total_detected) ... ok
+test_failure_label_mismatch_detected (test_example.TestChartDataConsistency.test_failure_label_mismatch_detected) ... ok
+test_normal_filtered_ab_summary (test_example.TestChartDataConsistency.test_normal_filtered_ab_summary) ... ok
+test_normal_unfiltered_summary (test_example.TestChartDataConsistency.test_normal_unfiltered_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.054s
+
+OK
+unittest_exit=0
+=== example.py ===
+{
+  "task": "R39-T009",
+  "simulation_note": "Local Python standard-library fixtures only; no external dataset, GPU, or trained model.",
+  "normal_unfiltered": {
+    "summary": {
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "displayed_total": 6,
+      "row_count": 6,
+      "filter_applied": null
+    },
+    "consistent": true
+  },
+  "normal_filtered_ab": {
+    "summary": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "displayed_total": 3,
+      "row_count": 3,
+      "filter_applied": [
+        "A",
+        "B"
+      ]
+    },
+    "consistent": true
+  },
+  "boundary_empty_filter": {
+    "summary": {
+      "labels": [],
+      "counts": {},
+      "displayed_total": 0,
+      "row_count": 0,
+      "filter_applied": [
+        "Z"
+      ]
+    },
+    "consistent": true
+  },
+  "deliberate_failure_detection": {
+    "injected_fault": "stale_displayed_total_6_for_filtered_ab",
+    "consistent": false,
+    "errors": [
+      "Counts sum (3) does not equal displayed_total (6)",
+      "Displayed total (6) does not match expected total (3)"
+    ]
+  },
+  "controlled_comparison": [
+    {
+      "config": "config_1_small_unfiltered_n6",
+      "input_rows": 6,
+      "filtered_rows": 6,
+      "distinct_labels": 3,
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "displayed_total": 6,
+      "consistent": true,
+      "elapsed_ms": 0.003
+    },
+    {
+      "config": "config_2_small_filtered_ab_n6",
+      "input_rows": 6,
+      "filtered_rows": 3,
+      "distinct_labels": 2,
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "displayed_total": 3,
+      "consistent": true,
+      "elapsed_ms": 0.0033
+    },
+    {
+      "config": "config_3_scaled_filtered_ab_n600",
+      "input_rows": 600,
+      "filtered_rows": 300,
+      "distinct_labels": 2,
+      "counts": {
+        "A": 200,
+        "B": 100
+      },
+      "displayed_total": 300,
+      "consistent": true,
+      "elapsed_ms": 0.0246
+    }
+  ],
+  "trade_off_summary": "Filtering before aggregation lowers distinct chart labels (3 -> 2) and displayed total (6 -> 3), while row-scan work scales linearly with input size (6 -> 600 rows) and summary map size stays bounded by label count.",
+  "overall_ok": true
+}
+example_exit=0
+=== example.py --fail-on-error ===
+{
+  "task": "R39-T009",
+  "simulation_note": "Local Python standard-library fixtures only; no external dataset, GPU, or trained model.",
+  "normal_unfiltered": {
+    "summary": {
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "displayed_total": 6,
+      "row_count": 6,
+      "filter_applied": null
+    },
+    "consistent": true
+  },
+  "normal_filtered_ab": {
+    "summary": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "displayed_total": 3,
+      "row_count": 3,
+      "filter_applied": [
+        "A",
+        "B"
+      ]
+    },
+    "consistent": true
+  },
+  "boundary_empty_filter": {
+    "summary": {
+      "labels": [],
+      "counts": {},
+      "displayed_total": 0,
+      "row_count": 0,
+      "filter_applied": [
+        "Z"
+      ]
+    },
+    "consistent": true
+  },
+  "deliberate_failure_detection": {
+    "injected_fault": "stale_displayed_total_6_for_filtered_ab",
+    "consistent": false,
+    "errors": [
+      "Counts sum (3) does not equal displayed_total (6)",
+      "Displayed total (6) does not match expected total (3)"
+    ]
+  },
+  "controlled_comparison": [
+    {
+      "config": "config_1_small_unfiltered_n6",
+      "input_rows": 6,
+      "filtered_rows": 6,
+      "distinct_labels": 3,
+      "counts": {
+        "A": 2,
+        "B": 1,
+        "C": 3
+      },
+      "displayed_total": 6,
+      "consistent": true,
+      "elapsed_ms": 0.003
+    },
+    {
+      "config": "config_2_small_filtered_ab_n6",
+      "input_rows": 6,
+      "filtered_rows": 3,
+      "distinct_labels": 2,
+      "counts": {
+        "A": 2,
+        "B": 1
+      },
+      "displayed_total": 3,
+      "consistent": true,
+      "elapsed_ms": 0.0034
+    },
+    {
+      "config": "config_3_scaled_filtered_ab_n600",
+      "input_rows": 600,
+      "filtered_rows": 300,
+      "distinct_labels": 2,
+      "counts": {
+        "A": 200,
+        "B": 100
+      },
+      "displayed_total": 300,
+      "consistent": true,
+      "elapsed_ms": 0.0246
+    }
+  ],
+  "trade_off_summary": "Filtering before aggregation lowers distinct chart labels (3 -> 2) and displayed total (6 -> 3), while row-scan work scales linearly with input size (6 -> 600 rows) and summary map size stays bounded by label count.",
+  "overall_ok": false
+}
+fail_on_error_exit=1

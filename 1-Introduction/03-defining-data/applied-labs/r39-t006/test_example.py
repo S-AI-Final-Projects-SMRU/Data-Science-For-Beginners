@@ -8,6 +8,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 MODULE_DIR = Path(__file__).resolve().parent
 if str(MODULE_DIR) not in sys.path:
@@ -75,10 +76,16 @@ class SecurityScenarioRubricTests(unittest.TestCase):
         )
 
     def test_deliberate_wrong_result_breaks_equivalence(self) -> None:
-        baseline = example.evaluate_rubric_baseline(example.DEFAULT_SCENARIOS)
-        corrupted = example.evaluate_rubric(example.DEFAULT_SCENARIOS)
-        corrupted["results"][0]["status"] = "FAIL"
-        self.assertNotEqual(baseline, corrupted)
+        with mock.patch.object(
+            example,
+            "assess_threat_control_alignment",
+            return_value={"aligned": False, "matched_domains": []},
+        ):
+            verification = example.verify_before_after_equivalence(
+                example.DEFAULT_SCENARIOS
+            )
+        self.assertFalse(verification["equivalent"])
+        self.assertNotEqual(verification["baseline"], verification["refactored"])
 
     def test_cli_main_outputs_expected_summary(self) -> None:
         buf = io.StringIO()

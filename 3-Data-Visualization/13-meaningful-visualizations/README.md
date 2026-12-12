@@ -163,6 +163,18 @@ Look through this article on how animation can enhance your visualizations:
 
 https://medium.com/@EvanSinar/use-animation-to-supercharge-data-visualization-cd905a882ad4
 
+## Applied Lab: Chart-Data Consistency (Local Simulation)
+
+See [applied-labs/r39-t007/README.md](applied-labs/r39-t007/README.md) for a local Python 3 standard-library worked example ([example.py](applied-labs/r39-t007/example.py)) and regression suite ([test_example.py](applied-labs/r39-t007/test_example.py)) that group category rows, apply category filtering, and verify that displayed labels, counts, and totals all refer to the same data.
+
+- **Prerequisites**: Python 3 standard library only (simulated local fixture; no model download, paid provider, GPU, or physical device required).
+- **Fixture**: `["A", "A", "B", "C", "C", "C"]` (unfiltered and filtered to `["A", "B"]`).
+- **Invocation**:
+  - `python3 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t007/example.py`
+  - `python3 -m unittest discover -s 3-Data-Visualization/13-meaningful-visualizations/applied-labs/r39-t007 -p "test_*.py"`
+- **Expected output**: JSON report with `"task": "R39-T007"`, `"simulation": true`, unfiltered `A=2, B=1, C=3, total=6`, filtered `A/B` giving `A=2, B=1, total=3`, and `"consistent": true` for both views; `unittest` reports 9 passing tests.
+- **Limitations (where simplifications stop)**: This is a simulated local in-memory check on deterministic categorical fixtures. It does not render graphical charts, inspect DOM/SVG output, or evaluate color accessibility, and it makes no claim about real hardware, cloud service behavior, or trained-model performance.
+
 ## Assignment
 
 [Build your own custom visualization](assignment.md)

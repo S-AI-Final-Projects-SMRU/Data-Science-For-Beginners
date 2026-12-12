@@ -1,0 +1,35 @@
+{
+  "task": "R39-T009",
+  "checks": [
+    {
+      "scenario": "normal_unfiltered",
+      "expected": {"labels": ["A", "B", "C"], "counts": {"A": 2, "B": 1, "C": 3}, "displayed_total": 6, "consistent": true},
+      "actual": {"labels": ["A", "B", "C"], "counts": {"A": 2, "B": 1, "C": 3}, "displayed_total": 6, "consistent": true},
+      "match": true
+    },
+    {
+      "scenario": "normal_filtered_ab",
+      "expected": {"labels": ["A", "B"], "counts": {"A": 2, "B": 1}, "displayed_total": 3, "consistent": true},
+      "actual": {"labels": ["A", "B"], "counts": {"A": 2, "B": 1}, "displayed_total": 3, "consistent": true},
+      "match": true
+    },
+    {
+      "scenario": "boundary_empty_filter",
+      "expected": {"labels": [], "counts": {}, "displayed_total": 0, "consistent": true},
+      "actual": {"labels": [], "counts": {}, "displayed_total": 0, "consistent": true},
+      "match": true
+    },
+    {
+      "scenario": "deliberate_failure_stale_total",
+      "expected": {"consistent": false, "exit_code_with_fail_on_error": 1},
+      "actual": {"consistent": false, "exit_code_with_fail_on_error": 1},
+      "match": true
+    },
+    {
+      "scenario": "controlled_comparison_n600_filtered_ab",
+      "expected": {"counts": {"A": 200, "B": 100}, "displayed_total": 300, "consistent": true},
+      "actual": {"counts": {"A": 200, "B": 100}, "displayed_total": 300, "consistent": true},
+      "match": true
+    }
+  ]
+}

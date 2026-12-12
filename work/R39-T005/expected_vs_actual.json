@@ -1,0 +1,97 @@
+{
+  "expected": {
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "simulation": true,
+    "verdicts_by_id": {
+      "S1-structured-customer-db-pass": "PASS",
+      "S2-missing-asset-fail": "FAIL",
+      "S3-unrelated-control-review": "REVIEW"
+    }
+  },
+  "actual": {
+    "task": "R39-T005",
+    "lesson": "1-Introduction/03-defining-data",
+    "simulation": true,
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "unverified_real_service_behaviors": [
+      "Semantic judgment of explanation quality or subtle control gaps by a human reviewer or live LLM service.",
+      "Live remote API transport behavior including TLS, authentication, rate limits, timeouts, retries, or payload schema drift.",
+      "Actual runtime enforcement of database permissions, sensor hardware integrity, or API transport security in production."
+    ],
+    "results": [
+      {
+        "scenario_id": "S1-structured-customer-db-pass",
+        "lesson_section": "Structured Data & Sources of Data (Databases)",
+        "verdict": "PASS",
+        "missing_fields": [],
+        "alignment": {
+          "aligned": true,
+          "matched_domain": "database_access",
+          "matched_threat_keywords": [
+            "sql",
+            "query",
+            "injection",
+            "schema",
+            "phone"
+          ],
+          "matched_control_keywords": [
+            "parameterized",
+            "least-privilege",
+            "role",
+            "validation",
+            "access"
+          ],
+          "reason": "Simulated adapter matched threat domain 'database_access' with control keywords ['parameterized', 'least-privilege', 'role', 'validation', 'access'].",
+          "adapter": "deterministic_local_adapter",
+          "simulation": true
+        },
+        "human_review_required": true,
+        "human_review_note": "Structural rubric passed; human review still judges explanation quality.",
+        "simulation": true
+      },
+      {
+        "scenario_id": "S2-missing-asset-fail",
+        "lesson_section": "Unstructured Data (Sensor Logs)",
+        "verdict": "FAIL",
+        "missing_fields": [
+          "asset"
+        ],
+        "alignment": null,
+        "human_review_required": true,
+        "human_review_note": "Structural check failed due to missing required field(s): asset",
+        "simulation": true
+      },
+      {
+        "scenario_id": "S3-unrelated-control-review",
+        "lesson_section": "Semi-structured Data & Sources of Data (APIs / JSON)",
+        "verdict": "REVIEW",
+        "missing_fields": [],
+        "alignment": {
+          "aligned": false,
+          "matched_domain": "api_transport",
+          "matched_threat_keywords": [
+            "api",
+            "scraping",
+            "man-in-the-middle",
+            "interception",
+            "unauthenticated"
+          ],
+          "matched_control_keywords": [],
+          "reason": "Control does not address matched threat domain 'api_transport' (threat keywords: ['api', 'scraping', 'man-in-the-middle', 'interception', 'unauthenticated']).",
+          "adapter": "deterministic_local_adapter",
+          "simulation": true
+        },
+        "human_review_required": true,
+        "human_review_note": "Control appears unrelated to the named threat; flagged for human review.",
+        "simulation": true
+      }
+    ]
+  },
+  "all_matched": true
+}

@@ -1,0 +1,28 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario-1-structured-db",
+      "data_category": "Structured / Quantitative & Qualitative",
+      "asset": "Customer spreadsheet table (structured relational rows and columns)",
+      "threat": "Unauthorized export or schema tampering of customer phone number and earnings columns",
+      "control": "Role-based access control on database queries and column-level schema validation rules",
+      "residual-risk": "Low: authorized query accounts could still misuse access, requiring periodic audit-log review"
+    },
+    {
+      "id": "scenario-2-unstructured-sensor",
+      "data_category": "Unstructured / Raw Sensor Data",
+      "asset": "",
+      "threat": "Sensor log tampering or injection of malformed 'e' error markers into unstructured text files",
+      "control": "Append-only file permissions and SHA-256 integrity hashing on collected sensor text files",
+      "residual-risk": "High: without a named asset boundary, integrity controls cannot be verified across all log files"
+    },
+    {
+      "id": "scenario-3-semi-structured-json",
+      "data_category": "Semi-structured / JSON API Feed",
+      "asset": "Hourly smartwatch heart-rate JSON feed from external API",
+      "threat": "API credential leakage and unauthorized JSON payload interception in transit",
+      "control": "Daily office printer paper shredding and physical badge check at reception",
+      "residual-risk": "High: physical office controls do not mitigate API credential leakage or in-transit JSON interception"
+    }
+  ]
+}

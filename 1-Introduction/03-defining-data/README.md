@@ -69,6 +69,8 @@ Kaggle is an excellent source of open datasets. Use the [dataset search tool](ht
 
 ## Applied Lab: Security-Scenario Rubric (Local Simulation)
 
+### R39-T005: Offline Service Adapter
+
 See [applied-labs/r39-t005/README.md](applied-labs/r39-t005/README.md) for a local Python 3 standard-library example ([example.py](applied-labs/r39-t005/example.py)) that simulates structural security-rubric checking across three fictional scenarios tied to this lesson (`asset`, `threat`, `control`, `residual-risk`) behind a callable interface (`ThreatControlEvaluator`) backed by `deterministic_local_adapter`.
 
 - **Prerequisites**: Python 3 standard library only (simulated local fixture; no model download, paid provider, GPU, or external service required).
@@ -77,6 +79,17 @@ See [applied-labs/r39-t005/README.md](applied-labs/r39-t005/README.md) for a loc
   - `python3 -m unittest discover -s 1-Introduction/03-defining-data/applied-labs/r39-t005 -p "test_*.py"`
 - **Expected output**: JSON report with `"task": "R39-T005"`, `"simulation": true`, `"total": 3`, `"pass_count": 1` (complete structured database scenario), `"fail_count": 1` (missing `asset` in unstructured sensor log scenario), `"review_count": 1` (unrelated control in semi-structured API JSON scenario), and `"unverified_real_service_behaviors"`; unit tests report 7 passing tests.
 - **Limitations (where simplifications stop)**: The deterministic local adapter is a simulated mock and does **not** establish human/LLM semantic judgment of explanation quality, live remote API behavior (TLS, auth, rate limits, timeouts, schema drift), or real production enforcement. Human review is required for explanation quality.
+
+### R39-T006: Baseline & Extracted Responsibility
+
+See [applied-labs/r39-t006/README.md](applied-labs/r39-t006/README.md) for a local Python 3 standard-library example ([example.py](applied-labs/r39-t006/example.py)) that implements a baseline structural security-rubric checker (`evaluate_rubric_baseline`), extracts one named responsibility (`assess_threat_control_alignment`), and proves before/after equivalence across three fictional scenarios tied to this lesson (`asset`, `threat`, `control`, `residual-risk`).
+
+- **Prerequisites**: Python 3 standard library only (simulated local fixture; no model download, paid provider, GPU, or physical device required).
+- **Invocation**:
+  - `python3 1-Introduction/03-defining-data/applied-labs/r39-t006/example.py`
+  - `python3 -m unittest discover -s 1-Introduction/03-defining-data/applied-labs/r39-t006 -p "test_*.py"`
+- **Expected output**: JSON report with `"task": "R39-T006"`, `"simulation": true`, `"extracted_responsibility": "assess_threat_control_alignment"`, `"before_after_equivalent": true`, `"total": 3`, `"pass_count": 1` (complete structured customer spreadsheet scenario), `"fail_count": 1` (missing `asset` in unstructured sensor log scenario), and `"review_count": 1` (unrelated control in semi-structured smartwatch JSON API scenario); `unittest` reports 8 passing tests.
+- **Limitations (where simplifications stop)**: This is a simulated local heuristic using deterministic keyword-domain sets (`DOMAIN_KEYWORDS`). It checks structural completeness and topical keyword overlap only; human review is required to judge explanation quality, and the example makes no claim about real hardware, cloud service behavior, or trained-model performance.
 
 ## Assignment
 

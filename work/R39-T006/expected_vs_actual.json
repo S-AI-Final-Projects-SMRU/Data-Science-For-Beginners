@@ -1,0 +1,69 @@
+{
+  "expected": {
+    "task": "R39-T006",
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "before_after_equivalent": true,
+    "statuses_by_id": {
+      "scenario-1-structured-db": "PASS",
+      "scenario-2-unstructured-sensor": "FAIL",
+      "scenario-3-semi-structured-json": "REVIEW"
+    }
+  },
+  "actual": {
+    "task": "R39-T006",
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "before_after_equivalent": true,
+    "statuses_by_id": {
+      "scenario-1-structured-db": "PASS",
+      "scenario-2-unstructured-sensor": "FAIL",
+      "scenario-3-semi-structured-json": "REVIEW"
+    }
+  },
+  "match": true,
+  "full_report": {
+    "task": "R39-T006",
+    "lesson": "1-Introduction/03-defining-data",
+    "simulation": true,
+    "total": 3,
+    "pass_count": 1,
+    "fail_count": 1,
+    "review_count": 1,
+    "human_review_note": "Automated rubric verifies structural completeness and keyword-domain alignment only; human review judges explanation quality.",
+    "results": [
+      {
+        "id": "scenario-1-structured-db",
+        "status": "PASS",
+        "missing_fields": [],
+        "alignment_matched_domains": [
+          "access_and_schema"
+        ],
+        "reason": "Complete structural rubric with aligned control; human review still judges explanation quality.",
+        "requires_human_review": true
+      },
+      {
+        "id": "scenario-2-unstructured-sensor",
+        "status": "FAIL",
+        "missing_fields": [
+          "asset"
+        ],
+        "alignment_matched_domains": [],
+        "reason": "Missing required rubric field(s): asset.",
+        "requires_human_review": true
+      },
+      {
+        "id": "scenario-3-semi-structured-json",
+        "status": "REVIEW",
+        "missing_fields": [],
+        "alignment_matched_domains": [],
+        "reason": "Control appears unrelated to the named threat; flagged for human review.",
+        "requires_human_review": true
+      }
+    ]
+  }
+}

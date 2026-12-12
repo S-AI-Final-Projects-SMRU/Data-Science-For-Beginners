@@ -1,0 +1,23 @@
+{
+  "task": "R39-T009",
+  "default_rows": ["A", "A", "B", "C", "C", "C"],
+  "default_filter": ["A", "B"],
+  "boundary_filter": ["Z"],
+  "controlled_configurations": [
+    {
+      "name": "config_1_small_unfiltered_n6",
+      "input_rows": 6,
+      "filter": null
+    },
+    {
+      "name": "config_2_small_filtered_ab_n6",
+      "input_rows": 6,
+      "filter": ["A", "B"]
+    },
+    {
+      "name": "config_3_scaled_filtered_ab_n600",
+      "input_rows": 600,
+      "filter": ["A", "B"]
+    }
+  ]
+}

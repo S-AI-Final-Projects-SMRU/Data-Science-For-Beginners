@@ -67,6 +67,17 @@ Kaggle is an excellent source of open datasets. Use the [dataset search tool](ht
 
 - This Microsoft Learn unit, titled [Identify data formats](https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/2-data-formats?pivots=text) has a detailed breakdown of structured, semi-structured, and unstructured data.
 
+## Applied Lab: Security-Scenario Rubric (Local Simulation)
+
+See [applied-labs/r39-t005/README.md](applied-labs/r39-t005/README.md) for a local Python 3 standard-library example ([example.py](applied-labs/r39-t005/example.py)) that simulates structural security-rubric checking across three fictional scenarios tied to this lesson (`asset`, `threat`, `control`, `residual-risk`) behind a callable interface (`ThreatControlEvaluator`) backed by `deterministic_local_adapter`.
+
+- **Prerequisites**: Python 3 standard library only (simulated local fixture; no model download, paid provider, GPU, or external service required).
+- **Invocation**:
+  - `python3 1-Introduction/03-defining-data/applied-labs/r39-t005/example.py`
+  - `python3 -m unittest discover -s 1-Introduction/03-defining-data/applied-labs/r39-t005 -p "test_*.py"`
+- **Expected output**: JSON report with `"task": "R39-T005"`, `"simulation": true`, `"total": 3`, `"pass_count": 1` (complete structured database scenario), `"fail_count": 1` (missing `asset` in unstructured sensor log scenario), `"review_count": 1` (unrelated control in semi-structured API JSON scenario), and `"unverified_real_service_behaviors"`; unit tests report 7 passing tests.
+- **Limitations (where simplifications stop)**: The deterministic local adapter is a simulated mock and does **not** establish human/LLM semantic judgment of explanation quality, live remote API behavior (TLS, auth, rate limits, timeouts, schema drift), or real production enforcement. Human review is required for explanation quality.
+
 ## Assignment
 
 [Classifying Datasets](assignment.md)

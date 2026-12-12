@@ -294,6 +294,17 @@ Congratulations! You just consumed the model deployed and trained on Azure ML wi
 
 In this lesson, you learned how to train, deploy and consume a model to predict heart failure risk with the Azure ML SDK in the cloud. Check this [documentation](https://docs.microsoft.com/python/api/overview/azure/ml/?view=azure-ml-py?WT.mc_id=academic-77958-bethanycheum&ocid=AID3041109) for further information about the Azure ML SDK. Try to create your own model with the Azure ML SDK. 
 
+## Applied Lab: Security-Scenario Rubric (Local Simulation)
+
+See [applied-labs/r39-t004/README.md](applied-labs/r39-t004/README.md) for a local Python 3 standard-library example ([example.py](applied-labs/r39-t004/example.py)) that simulates structural security-rubric checking across three fictional scenarios tied to this lesson (`asset`, `threat`, `control`, `residual_risk`) and records an intermediate state trace verified by an invariant.
+
+- **Prerequisites**: Python 3 standard library only (simulated local fixture; no Azure ML SDK, cloud account, model download, or GPU required).
+- **Invocation**:
+  - `python3 5-Data-Science-In-Cloud/19-Azure/applied-labs/r39-t004/example.py`
+  - `python3 -m unittest discover -s 5-Data-Science-In-Cloud/19-Azure/applied-labs/r39-t004 -p "test_*.py"`
+- **Expected output**: JSON summary with `"total": 3`, `"pass_count": 1` (complete scenario), `"fail_count": 1` (missing `asset`), `"review_count": 1` (control unrelated to named threat), and `"simulation": true`; unit tests report 6 passing tests.
+- **Limitations**: Automated checks verify structural completeness and deterministic keyword alignment only; human review is required to judge explanation quality and real Azure cloud security posture.
+
 ## Assignment
 
 [Data Science project using Azure ML SDK](assignment.md)

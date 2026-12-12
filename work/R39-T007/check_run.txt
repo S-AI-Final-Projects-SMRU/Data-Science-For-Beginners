@@ -1,0 +1,112 @@
+=== 1. Example invocation ===
+{
+  "task": "R39-T007",
+  "lesson": "3-Data-Visualization/13-meaningful-visualizations",
+  "simulation": true,
+  "input_rows": [
+    "A",
+    "A",
+    "B",
+    "C",
+    "C",
+    "C"
+  ],
+  "unfiltered": {
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "counts": {
+      "A": 2,
+      "B": 1,
+      "C": 3
+    },
+    "values": [
+      2,
+      1,
+      3
+    ],
+    "total": 6,
+    "filtered_categories": null,
+    "source_row_count": 6,
+    "included_row_count": 6
+  },
+  "unfiltered_consistency": {
+    "consistent": true,
+    "errors": [],
+    "displayed_labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "displayed_counts": [
+      2,
+      1,
+      3
+    ],
+    "displayed_total": 6,
+    "expected_total": 6
+  },
+  "filtered_ab": {
+    "labels": [
+      "A",
+      "B"
+    ],
+    "counts": {
+      "A": 2,
+      "B": 1
+    },
+    "values": [
+      2,
+      1
+    ],
+    "total": 3,
+    "filtered_categories": [
+      "A",
+      "B"
+    ],
+    "source_row_count": 6,
+    "included_row_count": 3
+  },
+  "filtered_ab_consistency": {
+    "consistent": true,
+    "errors": [],
+    "displayed_labels": [
+      "A",
+      "B"
+    ],
+    "displayed_counts": [
+      2,
+      1
+    ],
+    "displayed_total": 3,
+    "expected_total": 3
+  }
+}
+exit_code=0
+
+=== 2. Unit test discovery ===
+test_cli_main_outputs_expected_worked_example (test_example.ChartDataConsistencyTests.test_cli_main_outputs_expected_worked_example) ... ok
+test_deliberate_wrong_result_raises_assertion_error (test_example.ChartDataConsistencyTests.test_deliberate_wrong_result_raises_assertion_error) ... ok
+test_empty_rows_boundary (test_example.ChartDataConsistencyTests.test_empty_rows_boundary) ... ok
+test_filter_with_no_matching_categories_boundary (test_example.ChartDataConsistencyTests.test_filter_with_no_matching_categories_boundary) ... ok
+test_filtered_ab_worked_example_counts_and_total (test_example.ChartDataConsistencyTests.test_filtered_ab_worked_example_counts_and_total) ... ok
+test_misaligned_labels_fail_consistency (test_example.ChartDataConsistencyTests.test_misaligned_labels_fail_consistency) ... ok
+test_stale_unfiltered_total_fails_consistency (test_example.ChartDataConsistencyTests.test_stale_unfiltered_total_fails_consistency) ... ok
+test_unfiltered_worked_example_counts_and_total (test_example.ChartDataConsistencyTests.test_unfiltered_worked_example_counts_and_total) ... ok
+test_whitespace_normalization_and_empty_row_rejection (test_example.ChartDataConsistencyTests.test_whitespace_normalization_and_empty_row_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+exit_code=0
+
+=== 3. Fresh-process failure check (deliberate wrong result) ===
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+    assert actual_total == 6, f"Expected 6 for deliberate wrong assertion, got {actual_total}"
+           ^^^^^^^^^^^^^^^^^
+AssertionError: Expected 6 for deliberate wrong assertion, got 3
+exit_code=1

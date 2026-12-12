@@ -82,7 +82,21 @@ Let's see the different steps used for this:
 
 To see the full process, visit [Dmitry’s blog](https://soshnikov.com/science/analyzing-medical-papers-with-azure-and-text-analytics-for-health/). 
  
-As you can see, we can leverage Cloud services in many ways to perform Data Science.
+As you can see, we can leverage Cloud services in many ways to perform Data Science. 
+
+## Applied Concept Example: Security-Scenario Rubric (Local Simulation)
+
+To practice reasoning about cloud security controls from the *Security* and *Examples of Data Science in the Cloud* sections above, see the local runnable example in [applied-labs/r39-t001/README.md](applied-labs/r39-t001/README.md) ([example.py](applied-labs/r39-t001/example.py)).
+
+* **Prerequisites:** Python 3 standard library only (no cloud account, model download, or GPU required).
+* **Fixture:** Three fictional scenarios tied to this lesson (*Real-time social media sentiment analysis*, *Scientific papers analysis*, and *Cloud data integration*), each encoded with `asset`, `threat`, `control`, and `residual_risk`.
+* **Exact invocation:**
+  ```bash
+  python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001/example.py
+  python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t001 -p "test_*.py"
+  ```
+* **Expected output:** Prints a JSON summary with `"total": 3`, `"counts": {"PASS": 3, "FAIL": 0, "NEEDS_REVIEW": 0}`, and `"all_passed": true`. A scenario missing `asset` returns `FAIL`; a scenario with a `control` unrelated to the named `threat` is flagged `NEEDS_REVIEW`.
+* **Scope & limitations (simulated behavior):** The checker uses a local keyword/topic heuristic to verify structural completeness and basic threat-to-control alignment. It does **not** connect to real cloud services or grade explanation quality—human review is still required to evaluate the reasoning.
 
 ## Applied Lab: Security-Scenario Rubric (Failure and Recovery)
 

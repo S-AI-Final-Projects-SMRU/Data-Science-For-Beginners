@@ -171,6 +171,17 @@ In this lesson, you learned a bit more about other uses of scatterplots and line
 ## Review & Self Study
 
 Line plots can be simple or quite complex. Do a bit of reading in the [Seaborn documentation](https://seaborn.pydata.org/generated/seaborn.lineplot.html) on the various ways you can build them. Try to enhance the line charts you built in this lesson with other methods listed in the docs.
+
+## Applied Lab: Chart-Data Consistency (Evaluation Experiment)
+
+See [applied-labs/r39-t009/README.md](applied-labs/r39-t009/README.md) for a bounded local example ([example.py](applied-labs/r39-t009/example.py)) that extends this lesson's grouping and aggregation concepts by verifying that chart labels, per-category counts, and the displayed total all refer to the same data.
+
+- **Simulation / mock behavior**: Uses small in-memory Python fixtures and the Python 3 standard library only; no `pandas`, `seaborn`, external dataset, GPU, or trained model is used.
+- **Scope and limitations**: Verifies structural and numerical consistency (`A,A,B,C,C,C` yields `A=2, B=1, C=3, total=6`; filtering to `A/B` yields `total=3`; deliberate wrong results fail) and compares three small controlled configurations (`N=6` unfiltered, `N=6` filtered to `A/B`, `N=600` filtered to `A/B`). Does not render charts or claim real-world model accuracy.
+- **Invocation**:
+  - Demo: `python3 3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t009/example.py` (prints JSON summary and exits `0`; add `--fail-on-error` to exit `1` on the deliberate wrong result)
+  - Checks: `python3 -m unittest discover -s 3-Data-Visualization/12-visualization-relationships/applied-labs/r39-t009 -p "test_*.py"` (runs 7 unit tests using Python 3 standard library)
+
 ## Assignment
 
 [Dive into the beehive](assignment.md)

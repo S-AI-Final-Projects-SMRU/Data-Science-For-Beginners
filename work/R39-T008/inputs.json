@@ -1,0 +1,36 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "scenario-1-realtime-sentiment-pass",
+      "lesson_section": "Real-time social media sentiment analysis",
+      "asset": "Simulated Event Hub and Stream Analytics sentiment pipeline",
+      "threat": "unauthenticated_stream_injection",
+      "control": "token_auth_and_schema_validation",
+      "residual_risk": "Low (simulated): malformed events are routed to a local dead-letter log; human review must verify token rotation cadence."
+    },
+    {
+      "scenario_id": "scenario-2-scientific-papers-missing-asset-fail",
+      "lesson_section": "Scientific papers analysis",
+      "asset": "",
+      "threat": "unauthorized_cosmosdb_read",
+      "control": "rbac_least_privilege_and_tls",
+      "residual_risk": "Medium (simulated): read scope is assumed restricted, but missing asset prevents verifying which store is covered."
+    },
+    {
+      "scenario_id": "scenario-3-cloud-integration-unrelated-control-flag",
+      "lesson_section": "Why Choose the Cloud for Data Science (Data Integration)",
+      "asset": "Simulated Azure Data Lake Storage and Data Factory pipeline",
+      "threat": "data_exfiltration_in_transit",
+      "control": "dashboard_color_palette_standardization",
+      "residual_risk": "High (simulated): transport encryption is not addressed by UI styling; flagged for human review."
+    }
+  ],
+  "recovery_input": {
+    "scenario_id": "scenario-2-scientific-papers-recovered",
+    "lesson_section": "Scientific papers analysis",
+    "asset": "Simulated Cosmos DB and Text Analytics paper store",
+    "threat": "unauthorized_cosmosdb_read",
+    "control": "rbac_least_privilege_and_tls",
+    "residual_risk": "Low (simulated): Cosmos DB and Text Analytics paper store is now explicitly named and covered by least-privilege RBAC and TLS; human review verifies IAM role assignments."
+  }
+}

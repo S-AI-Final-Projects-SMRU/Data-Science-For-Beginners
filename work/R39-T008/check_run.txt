@@ -1,0 +1,140 @@
+$ python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008 -p "test_*.py" -v
+test_boundary_blank_whitespace_fields_fail (test_example.SecurityScenarioRubricTests.test_boundary_blank_whitespace_fields_fail) ... ok
+test_cli_exit_codes_and_json_output (test_example.SecurityScenarioRubricTests.test_cli_exit_codes_and_json_output) ... ok
+test_complete_scenario_passes (test_example.SecurityScenarioRubricTests.test_complete_scenario_passes) ... ok
+test_failure_and_recovery_sequence (test_example.SecurityScenarioRubricTests.test_failure_and_recovery_sequence) ... ok
+test_missing_asset_fails_with_explanation (test_example.SecurityScenarioRubricTests.test_missing_asset_fails_with_explanation) ... ok
+test_recovered_scenario_residual_risk_is_updated (test_example.SecurityScenarioRubricTests.test_recovered_scenario_residual_risk_is_updated) ... ok
+test_unrelated_control_is_flagged_for_review (test_example.SecurityScenarioRubricTests.test_unrelated_control_is_flagged_for_review) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+exit_code=0
+
+$ python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008/example.py
+{
+  "task": "R39-T008",
+  "simulation_note": "Local fictional fixtures only; no real cloud services, credentials, or automated prose grading are used.",
+  "scenarios": [
+    {
+      "scenario_id": "scenario-1-realtime-sentiment-pass",
+      "status": "PASS",
+      "passed": true,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-1-realtime-sentiment-pass' passed structural rubric checks; human review still judges the residual-risk explanation."
+    },
+    {
+      "scenario_id": "scenario-2-scientific-papers-missing-asset-fail",
+      "status": "FAIL",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [
+        "Missing or empty 'asset' field; cannot verify structural coverage."
+      ],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-missing-asset-fail' failed structural validation: Missing or empty 'asset' field; cannot verify structural coverage."
+    },
+    {
+      "scenario_id": "scenario-3-cloud-integration-unrelated-control-flag",
+      "status": "FLAG_FOR_REVIEW",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [
+        "Control 'dashboard_color_palette_standardization' is not mapped to threat 'data_exfiltration_in_transit' in the local rubric."
+      ],
+      "explanation": "Scenario 'scenario-3-cloud-integration-unrelated-control-flag' is structurally complete but flagged for human review because control 'dashboard_color_palette_standardization' is unrelated to threat 'data_exfiltration_in_transit'."
+    }
+  ],
+  "failure_and_recovery": {
+    "invalid_input_result": {
+      "scenario_id": "scenario-2-scientific-papers-missing-asset-fail",
+      "status": "FAIL",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [
+        "Missing or empty 'asset' field; cannot verify structural coverage."
+      ],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-missing-asset-fail' failed structural validation: Missing or empty 'asset' field; cannot verify structural coverage."
+    },
+    "recovered_input_result": {
+      "scenario_id": "scenario-2-scientific-papers-recovered",
+      "status": "PASS",
+      "passed": true,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-recovered' passed structural rubric checks; human review still judges the residual-risk explanation."
+    },
+    "recovered": true
+  }
+}
+exit_code=0
+
+$ python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008/example.py --fail-on-error
+{
+  "task": "R39-T008",
+  "simulation_note": "Local fictional fixtures only; no real cloud services, credentials, or automated prose grading are used.",
+  "scenarios": [
+    {
+      "scenario_id": "scenario-1-realtime-sentiment-pass",
+      "status": "PASS",
+      "passed": true,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-1-realtime-sentiment-pass' passed structural rubric checks; human review still judges the residual-risk explanation."
+    },
+    {
+      "scenario_id": "scenario-2-scientific-papers-missing-asset-fail",
+      "status": "FAIL",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [
+        "Missing or empty 'asset' field; cannot verify structural coverage."
+      ],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-missing-asset-fail' failed structural validation: Missing or empty 'asset' field; cannot verify structural coverage."
+    },
+    {
+      "scenario_id": "scenario-3-cloud-integration-unrelated-control-flag",
+      "status": "FLAG_FOR_REVIEW",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [
+        "Control 'dashboard_color_palette_standardization' is not mapped to threat 'data_exfiltration_in_transit' in the local rubric."
+      ],
+      "explanation": "Scenario 'scenario-3-cloud-integration-unrelated-control-flag' is structurally complete but flagged for human review because control 'dashboard_color_palette_standardization' is unrelated to threat 'data_exfiltration_in_transit'."
+    }
+  ],
+  "failure_and_recovery": {
+    "invalid_input_result": {
+      "scenario_id": "scenario-2-scientific-papers-missing-asset-fail",
+      "status": "FAIL",
+      "passed": false,
+      "needs_human_review": true,
+      "errors": [
+        "Missing or empty 'asset' field; cannot verify structural coverage."
+      ],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-missing-asset-fail' failed structural validation: Missing or empty 'asset' field; cannot verify structural coverage."
+    },
+    "recovered_input_result": {
+      "scenario_id": "scenario-2-scientific-papers-recovered",
+      "status": "PASS",
+      "passed": true,
+      "needs_human_review": true,
+      "errors": [],
+      "warnings": [],
+      "explanation": "Scenario 'scenario-2-scientific-papers-recovered' passed structural rubric checks; human review still judges the residual-risk explanation."
+    },
+    "recovered": true
+  }
+}
+exit_code=1

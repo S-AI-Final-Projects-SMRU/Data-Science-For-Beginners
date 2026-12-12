@@ -166,6 +166,11 @@ def run_failure_and_recovery_demo() -> dict[str, Any]:
         **invalid_input,
         "scenario_id": "scenario-2-scientific-papers-recovered",
         "asset": "Simulated Cosmos DB and Text Analytics paper store",
+        "residual_risk": (
+            "Low (simulated): Cosmos DB and Text Analytics paper store is now "
+            "explicitly named and covered by least-privilege RBAC and TLS; human "
+            "review verifies IAM role assignments."
+        ),
     }
 
     failure_step = asdict(evaluate_scenario(invalid_input))

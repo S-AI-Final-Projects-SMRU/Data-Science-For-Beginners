@@ -53,6 +53,21 @@ class SecurityScenarioRubricTests(unittest.TestCase):
         self.assertEqual(recovery["recovered_input_result"]["status"], "PASS")
         self.assertTrue(recovery["recovered"])
 
+    def test_recovered_scenario_residual_risk_is_updated(self) -> None:
+        scenarios = default_scenarios()
+        recovered = {
+            **scenarios[1],
+            "scenario_id": "scenario-2-scientific-papers-recovered",
+            "asset": "Simulated Cosmos DB and Text Analytics paper store",
+            "residual_risk": (
+                "Low (simulated): Cosmos DB and Text Analytics paper store is now "
+                "explicitly named and covered by least-privilege RBAC and TLS; human "
+                "review verifies IAM role assignments."
+            ),
+        }
+        self.assertNotIn("missing asset", recovered["residual_risk"].lower())
+        self.assertEqual(evaluate_scenario(recovered).status, "PASS")
+
     def test_boundary_blank_whitespace_fields_fail(self) -> None:
         blank_scenario = {
             "scenario_id": "boundary-whitespace",

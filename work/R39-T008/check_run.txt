@@ -4,10 +4,11 @@ test_cli_exit_codes_and_json_output (test_example.SecurityScenarioRubricTests.te
 test_complete_scenario_passes (test_example.SecurityScenarioRubricTests.test_complete_scenario_passes) ... ok
 test_failure_and_recovery_sequence (test_example.SecurityScenarioRubricTests.test_failure_and_recovery_sequence) ... ok
 test_missing_asset_fails_with_explanation (test_example.SecurityScenarioRubricTests.test_missing_asset_fails_with_explanation) ... ok
+test_recovered_scenario_residual_risk_is_updated (test_example.SecurityScenarioRubricTests.test_recovered_scenario_residual_risk_is_updated) ... ok
 test_unrelated_control_is_flagged_for_review (test_example.SecurityScenarioRubricTests.test_unrelated_control_is_flagged_for_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.000s
+Ran 7 tests in 0.000s
 
 OK
 exit_code=0

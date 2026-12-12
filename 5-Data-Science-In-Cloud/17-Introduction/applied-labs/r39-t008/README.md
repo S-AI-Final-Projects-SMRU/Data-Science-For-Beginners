@@ -42,4 +42,4 @@ python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-
 
 - Default demo prints JSON containing `"task": "R39-T008"`, three scenario results (`PASS`, `FAIL`, `FLAG_FOR_REVIEW`), and `"recovered": true` in `failure_and_recovery`, exiting with code `0`.
 - `--fail-on-error` prints the same JSON and exits with code `1` because scenario 2 fails structural validation.
-- `unittest` runs 6 tests and exits with code `0` (`OK`).
+- `unittest` runs 7 tests and exits with code `0` (`OK`).

@@ -106,7 +106,7 @@ See [applied-labs/r39-t008/README.md](applied-labs/r39-t008/README.md) for a bou
 - **Scope and limitations**: The automated checker only verifies required fields and a static threat-to-control mapping (a complete scenario passes, a missing `asset` fails with an explanation and recovers on the next valid input, and an unrelated control is flagged for review). Human review is still required to judge the quality of the residual-risk explanation.
 - **Invocation**:
   - Demo: `python3 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008/example.py` (prints JSON with `PASS`, `FAIL`, `FLAG_FOR_REVIEW`, and `"recovered": true`; add `--fail-on-error` to exit `1` on failure)
-  - Checks: `python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008 -p "test_*.py"` (runs 6 unit tests using Python 3 standard library)
+  - Checks: `python3 -m unittest discover -s 5-Data-Science-In-Cloud/17-Introduction/applied-labs/r39-t008 -p "test_*.py"` (runs 7 unit tests using Python 3 standard library)
 
 ## Footnote
 

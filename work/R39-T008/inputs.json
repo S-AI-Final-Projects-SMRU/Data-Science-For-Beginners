@@ -31,6 +31,6 @@
     "asset": "Simulated Cosmos DB and Text Analytics paper store",
     "threat": "unauthorized_cosmosdb_read",
     "control": "rbac_least_privilege_and_tls",
-    "residual_risk": "Medium (simulated): read scope is assumed restricted, but missing asset prevents verifying which store is covered."
+    "residual_risk": "Low (simulated): Cosmos DB and Text Analytics paper store is now explicitly named and covered by least-privilege RBAC and TLS; human review verifies IAM role assignments."
   }
 }
